@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/logo.png">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1c6b27">
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("ready")},3000)</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:title" content="SPMB 2027/2028 · SMAS Chartar Buana Jakarta">
@@ -215,15 +216,99 @@ footer .copy{padding-bottom:64px}
 .siswa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
 .siswa img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#e6efe6}
 .siswa-grup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
-.siswa-grup img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#e6efe6}
+.siswa-grup>img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#e6efe6}
 .spmb-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:center}
-.spmb-top img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;border:6px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.spmb-top>img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;border:6px solid #fff;box-shadow:0 16px 40px rgba(0,0,0,.25)}
 .form-photo{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;margin-top:24px}
-@media(max-width:820px){.siswa{grid-template-columns:repeat(2,minmax(0,1fr))}.spmb-top{grid-template-columns:1fr}.spmb-top img{max-width:440px}.form-photo{max-width:440px}}
+@media(max-width:820px){.siswa{grid-template-columns:repeat(2,minmax(0,1fr))}.spmb-top{grid-template-columns:1fr}.spmb-top>img{max-width:440px}.form-photo{max-width:440px}}
 @media(max-width:560px){.siswa,.siswa-grup{gap:10px}.siswa-grup{grid-template-columns:1fr}}
+
+/* ===== Brand ambassador (BA) siswa ===== */
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes spin{to{rotate:360deg}}
+.ba-peek{position:absolute;height:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.3));animation:softFloat 6s ease-in-out infinite}
+.offer{isolation:isolate;background:transparent;box-shadow:none;margin-top:110px}
+.offer::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;border-radius:inherit;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.offer .ba-peek{z-index:-2;left:18px;bottom:calc(100% - 90px);width:150px}
+.badges{position:relative;isolation:isolate;margin-top:230px}
+.badges .ba-peek{z-index:-1;left:0;right:0;margin:auto;bottom:calc(100% - 64px);width:min(100%,320px);height:auto}
+.duta{display:flex;align-items:flex-end;gap:clamp(12px,2vw,22px);margin-top:clamp(64px,7vw,88px)}
+.duta-card{position:relative;margin:0;flex:var(--a) 1 0px;isolation:isolate;clip-path:inset(-45% 0 0 0 round 0 0 22px 22px)}
+.duta-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:220px 220px 22px 22px;background:radial-gradient(120% 90% at 50% 0%,#4cc158,#2f9a3a 45%,#1c6b27)}
+.duta-card::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:24%;background:var(--o);transform:skewY(-5deg);transform-origin:100% 100%;z-index:1}
+.duta-card img{position:absolute;left:0;bottom:0;width:100%;height:122%;max-width:none;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transition:scale .4s;animation:softFloat 6s ease-in-out infinite;animation-delay:var(--fd,0s)}
+.duta-card:hover img{scale:1.05}
+.duta-card figcaption{position:absolute;left:0;right:0;bottom:10px;z-index:2;text-align:center;color:#fff;font-weight:800;font-style:italic;font-size:clamp(14px,1.5vw,17px);line-height:1.2;padding:0 6px}
+.ba-stage{position:relative;margin:0;padding-top:6%;isolation:isolate}
+.ba-stage::before{content:"";position:absolute;left:3%;right:3%;top:30%;bottom:0;z-index:-1;border-radius:28px;background:linear-gradient(160deg,var(--g),var(--gd));box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.ba-stage::after{content:"";position:absolute;left:50%;top:0;width:62%;aspect-ratio:1;translate:-50% 0;border-radius:50%;border:3px dashed color-mix(in srgb,var(--o) 70%,transparent);z-index:-2;animation:spin 60s linear infinite}
+.ba-stage img{position:relative;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
+.ba-stage.warm::before{background:linear-gradient(160deg,#ffb347,var(--o) 55%,#e2231a)}
+.ba-stage.warm::after{border-color:rgba(255,255,255,.6)}
+.form-stage{max-width:520px;margin-top:28px}
+.siswa-grup .ba-stage{margin-top:0}
+@media(max-width:820px){.duta{flex-wrap:wrap;row-gap:clamp(56px,14vw,80px)}.duta-card{flex-basis:40%}.spmb-top .ba-stage{max-width:480px}}
+@media(max-width:560px){.offer{margin-top:96px}.offer .ba-peek{width:130px;bottom:calc(100% - 78px)}.badges{margin-top:176px}.badges .ba-peek{width:260px}}
+
+/* ===== Animasi dan fitur (mengikuti referensi) ===== */
+@keyframes heroIn{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@keyframes heroInR{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes loadingBar{0%{transform:translateX(-100%)}50%{transform:translateX(0)}100%{transform:translateX(100%)}}
+@keyframes floatIn{0%{opacity:0;transform:translateX(120%) scale(.8)}60%{opacity:1;transform:translateX(-8px) scale(1.04)}80%{transform:translateX(4px) scale(.98)}100%{opacity:1;transform:none}}
+@keyframes mq{to{transform:translateX(-50%)}}
+#loader{position:fixed;inset:0;z-index:100;display:none;place-content:center;justify-items:center;gap:14px;background:var(--bg);transition:opacity .5s,visibility .5s}
+.js #loader{display:grid}
+#loader.hide{opacity:0;visibility:hidden}
+#loader img{width:84px;height:84px;animation:softFloat 2.4s ease-in-out infinite}
+#loader .bar{width:160px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+#loader .bar i{display:block;height:100%;background:var(--o);animation:loadingBar 1.6s ease-in-out infinite}
+#loader span{font-weight:800;font-style:italic;color:var(--g)}
+.js .hero .wrap>div:first-child>*,.js .hero .wrap>.offer,.js .hero .wrap>.badges{opacity:0}
+.ready .hero .wrap>div:first-child>*{animation:heroIn .8s cubic-bezier(.25,1,.5,1) both}
+.ready .hero .wrap>div:first-child>:nth-child(2){animation-delay:.12s}
+.ready .hero .wrap>div:first-child>:nth-child(3){animation-delay:.24s}
+.ready .hero .wrap>div:first-child>:nth-child(4){animation-delay:.36s}
+.ready .hero .wrap>.offer,.ready .hero .wrap>.badges{animation:heroInR .9s cubic-bezier(.25,1,.5,1) .3s both}
+.hero>img.hero-bg{opacity:0;transform:translateX(40px);transition:opacity 1.2s ease,transform 1.2s ease;z-index:-3}
+.hero>img.hero-bg.on{opacity:1;transform:none;z-index:-2}
+.hero>img.hero-bg.prev{opacity:1;transform:none}
+nav{transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover::after,.links a.active::after{transform:scaleX(1)}
+.links a.active{color:var(--g)}
+.stats{background:var(--gp)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;padding:22px max(5vw,16px)}
+.stats .wrap>div{text-align:center}
+.stats b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;font-style:italic;color:var(--g);line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-weight:600;color:var(--mute);font-size:15px}
+.mitra.marquee{display:block;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq{display:flex;width:max-content;animation:mq 28s linear infinite}
+.mq-set{display:flex;gap:14px;padding-right:14px;align-items:center}
+.mitra.marquee:hover .mq{animation-play-state:paused}
+@media(hover:hover){
+.mitra img{filter:grayscale(1);opacity:.8;transition:filter .35s,opacity .35s,transform .35s}
+.mitra img:hover{filter:none;opacity:1;transform:scale(1.08)}
+.ek,.al{transition:opacity .6s,transform .35s,box-shadow .35s}
+.ek:hover,.al:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(28,107,39,.18)}
+.ek img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.ek:hover img{transform:scale(1.06)}
+.gal img{transition:transform .5s}.gal figure{overflow:hidden;border-radius:16px}.gal figure:hover img{transform:scale(1.04)}
+}
+.fabs{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fabs .fab{position:static;animation:floatIn .9s cubic-bezier(.25,1,.5,1) .8s both}
+.fab-ig,.fab-top{width:48px;height:48px;border-radius:50%;display:grid;place-content:center;text-decoration:none;color:#fff;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22);font:inherit;font-weight:800}
+.fab-ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);animation:floatIn .9s cubic-bezier(.25,1,.5,1) .95s both}
+.fab-top{background:var(--g);font-size:20px;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.fab-top.show{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:560px){footer .copy{padding-bottom:130px}}
+.reveal{transition-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.ba-peek,.duta-card img,.ba-stage::after,.mq,#loader img,#loader .bar i,.fabs .fab,.fab-ig{animation:none}.js .hero .wrap>div:first-child>*,.js .hero .wrap>.offer,.js .hero .wrap>.badges{opacity:1;animation:none}}
 </style>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><img src="assets/logo.png" alt=""><div class="bar"><i></i></div><span>Memuat halaman</span></div>
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#beranda"><img src="assets/logo.png" alt="Logo SMAS Chartar Buana"><span>SMAS Chartar Buana<small>Jakarta · Bilingual School</small></span></a>
   <button class="menu" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
@@ -247,6 +332,7 @@ footer .copy{padding-bottom:64px}
     </div>
     
     <aside class="offer" aria-label="Promo SPMB">
+      <img class="ba-peek" src="assets/ba-1.webp" alt="" width="551" height="900">
       <div class="disc"><small>Diskon</small><b>30%</b><small>lunas</small></div>
       <h3>SPMB TP 2027/2028</h3>
       <p class="when">Gelombang 1: 9 Nov 2026 sampai 24 Apr 2027</p>
@@ -267,6 +353,8 @@ footer .copy{padding-bottom:64px}
   <div><span class="ic">PTN</span>Lulusan diterima di PTN &amp; kedinasan</div>
 </div></section>
 
+<section class="stats" aria-label="Sekilas sekolah"><div class="wrap" id="stats"></div></section>
+
 <section class="band" id="profil"><div class="wrap">
   <span class="tag"><span>Profil sekolah</span></span>
   <h2>Beriman, berkarakter unggul, siap bersaing di era digital</h2>
@@ -279,11 +367,11 @@ footer .copy{padding-bottom:64px}
 <section class="band" id="siswa"><div class="wrap">
   <span class="tag"><span>Siswa kami</span></span>
   <h2>Semangat belajar dan berkegiatan bersama</h2>
-  <div class="siswa">
-    <img class="reveal" src="assets/siswa-1.jpg" alt="Dua siswa SMAS Chartar Buana berseragam Pramuka bersedekap" width="720" height="900" loading="lazy">
-    <img class="reveal" src="assets/siswa-2.jpg" alt="Dua siswa berseragam Pramuka berpose penuh semangat" width="720" height="900" loading="lazy">
-    <img class="reveal" src="assets/siswa-3.jpg" alt="Siswa berseragam Pramuka membawa laptop dan buku" width="720" height="900" loading="lazy">
-    <img class="reveal" src="assets/siswa-4.jpg" alt="Tiga siswa berseragam Pramuka bersedekap" width="720" height="900" loading="lazy">
+  <div class="duta">
+    <figure class="duta-card reveal" style="--a:.61;aspect-ratio:.75;--fd:0s"><img src="assets/ba-1.webp" alt="Dua siswa SMAS Chartar Buana berseragam Pramuka bersedekap" width="551" height="900" loading="lazy"><figcaption>Disiplin</figcaption></figure>
+    <figure class="duta-card reveal" style="--a:1.06;aspect-ratio:1.29;--fd:-1.5s"><img src="assets/ba-2.webp" alt="Dua siswa berseragam Pramuka berpose penuh semangat" width="953" height="900" loading="lazy"><figcaption>Penuh semangat</figcaption></figure>
+    <figure class="duta-card reveal" style="--a:.92;aspect-ratio:1.13;--fd:-3s"><img src="assets/ba-3.webp" alt="Siswa berseragam Pramuka membawa laptop dan buku" width="832" height="900" loading="lazy"><figcaption>Melek teknologi</figcaption></figure>
+    <figure class="duta-card reveal" style="--a:1.09;aspect-ratio:1.33;--fd:-4.5s"><img src="assets/ba-4.webp" alt="Tiga siswa berseragam Pramuka bersedekap" width="985" height="900" loading="lazy"><figcaption>Kompak</figcaption></figure>
   </div>
 </div></section>
 
@@ -323,7 +411,7 @@ footer .copy{padding-bottom:64px}
   <span class="tag"><span>SPMB TP 2027/2028</span></span>
   <h2>Sistem Penerimaan Murid Baru</h2>
   <p class="lead">Pendaftaran dibuka dalam tiga gelombang. Bayar lunas di Gelombang 1 dan dapatkan diskon 30%.</p>
-  </div><img class="reveal" src="assets/siswa-grup-1.jpg" alt="Sekelompok siswa SMAS Chartar Buana berseragam Pramuka mengacungkan jari telunjuk" width="900" height="900" loading="lazy"></div>
+  </div><figure class="ba-stage warm reveal"><img src="assets/ba-grup-1.webp" alt="Sekelompok siswa SMAS Chartar Buana berseragam Pramuka mengacungkan jari telunjuk" width="1000" height="798" loading="lazy"></figure></div>
   <div class="waves" id="waves"></div>
   <span class="hours">Pendaftaran Senin sampai Sabtu, pukul 08.00 sampai 17.00 WIB</span>
 </div></section>
@@ -354,7 +442,7 @@ footer .copy{padding-bottom:64px}
         <li><i>3</i><div><b>Serahkan berkas persyaratan</b><p class="lead" style="margin:0;font-size:15px">Senin sampai Sabtu, 08.00 sampai 17.00 WIB.</p></div></li>
         <li><i>4</i><div><b>Ikuti tes akademik</b><p class="lead" style="margin:0;font-size:15px">Kamis, 8 Juli 2027.</p></div></li>
       </ol>
-      <img class="form-photo reveal" src="assets/siswa-grup-2.jpg" alt="Sekelompok siswa berseragam Pramuka dengan buku dan laptop" width="900" height="900" loading="lazy">
+      <figure class="ba-stage form-stage reveal"><img src="assets/ba-grup-2.webp" alt="Sekelompok siswa berseragam Pramuka dengan buku dan laptop" width="1000" height="733" loading="lazy"></figure>
     </div>
     <div>
       <form id="f" novalidate>
@@ -398,7 +486,11 @@ footer .copy{padding-bottom:64px}
   </div>
   <div class="copy"><span>© <span id="yr">2026</span> SMAS Chartar Buana Jakarta. Success For Your Life!</span><span>Terakreditasi A · Kurikulum Merdeka</span></div>
 </div></footer>
-<a class="fab" href="https://wa.me/6281389216299" target="_blank" rel="noopener" aria-label="Chat WhatsApp sekolah">WA Chat</a>
+<div class="fabs">
+  <button class="fab-top" id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
+  <a class="fab-ig" href="https://www.instagram.com/smaschartarbuana/" target="_blank" rel="noopener" aria-label="Instagram sekolah">IG</a>
+  <a class="fab" href="https://wa.me/6281389216299" target="_blank" rel="noopener" aria-label="Chat WhatsApp sekolah">WA Chat</a>
+</div>
 
 <script>
 {
@@ -463,6 +555,55 @@ $('edit').onclick=()=>{$('done').classList.remove('show');f.style.display=''};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('cp').textContent='Tersalin'}catch(e){$('cp').textContent='Salin manual dari kotak di atas'}};
 
 }
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),D=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* preloader */
+let fin=false;const L=$('loader');
+const done=()=>{if(fin)return;fin=true;D.classList.add('ready');if(L){L.classList.add('hide');setTimeout(()=>L.remove(),600)}};
+if(RM||document.readyState==='complete')setTimeout(done,RM?0:250);else{addEventListener('load',()=>setTimeout(done,250));setTimeout(done,2500)}
+/* nav: bayangan saat gulir, tautan aktif, tombol ke atas */
+const nav=$('nav'),top=$('toTop');
+const links=[...document.querySelectorAll('#links a[href^="#"]')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const onScroll=()=>{const y=scrollY;nav.classList.toggle('scrolled',y>20);if(top)top.classList.toggle('show',y>600);
+  let cur=null;for(const s of secs){if(s.getBoundingClientRect().top<=140)cur=s}
+  links.forEach(a=>a.classList.toggle('active',!!cur&&a.getAttribute('href')==='#'+cur.id))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(top)top.onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+/* hero: latar berganti otomatis */
+const hero=document.querySelector('.hero'),first=hero&&hero.querySelector(':scope>img');
+if(first&&!RM){first.classList.add('hero-bg','on');
+  const imgs=[first];let at=first;
+  ['gedung-wide','smart-classroom','lab-komputer','perpustakaan'].forEach(f=>{const i=new Image();i.src='assets/'+f+'.jpg';i.alt='';i.decoding='async';i.className='hero-bg';at.after(i);at=i;imgs.push(i)});
+  let k=0;setInterval(()=>{if(document.hidden)return;const n=(k+1)%imgs.length;if(!imgs[n].complete)return;const o=imgs[k];k=n;
+    o.classList.remove('on');o.classList.add('prev');imgs[k].classList.add('on');setTimeout(()=>o.classList.remove('prev'),1300)},5000)}
+/* muncul bergiliran */
+document.querySelectorAll('.reveal').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('reveal'));
+  el.style.setProperty('--d',(sib.indexOf(el)%4)*90+'ms');el.addEventListener('transitionend',()=>el.style.setProperty('--d','0s'),{once:true})});
+/* angka berjalan */
+const st=$('stats');
+if(st){const n=s=>document.querySelectorAll(s).length;
+  const items=[[n('#fac .fac'),'','Fasilitas belajar'],[n('#ek .ek'),'','Ekstrakurikuler'],[n('#mitra img'),'','Mitra sekolah']];
+  if($('waves'))items.push([30,'%','Diskon lunas Gelombang 1']);
+  st.innerHTML=items.filter(x=>x[0]).map(([v,s,t])=>`<div><b data-n="${v}" data-s="${s}">${RM?v+s:'0'+s}</b><span>${t}</span></div>`).join('');
+  if(!RM){const run=b=>{const v=+b.dataset.n,s=b.dataset.s,t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1500,1);b.textContent=Math.round(v*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+    const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);ob.unobserve(e.target)}}),{threshold:.5});
+    st.querySelectorAll('b').forEach(b=>ob.observe(b))}}
+/* mitra berjalan */
+const m=$('mitra');
+if(m&&!RM&&m.children.length){const h=m.innerHTML;m.innerHTML='<div class="mq"><div class="mq-set">'+h+'</div><div class="mq-set" aria-hidden="true">'+h.replace(/alt="[^"]*"/g,'alt=""').replace(/title="[^"]*"/g,'')+'</div></div>';m.classList.add('marquee')}
+/* galeri bergeser otomatis */
+const g=$('gal');
+if(g&&!RM&&g.firstElementChild){let hold=false,vis=false;
+  ['mouseenter','focusin','touchstart','pointerdown'].forEach(e=>g.addEventListener(e,()=>hold=true,{passive:true}));
+  ['mouseleave','focusout'].forEach(e=>g.addEventListener(e,()=>hold=false));
+  new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(g);
+  setInterval(()=>{if(hold||!vis||document.hidden)return;const w=g.firstElementChild.offsetWidth+14;
+    if(g.scrollLeft+g.clientWidth>=g.scrollWidth-4)g.scrollTo({left:0,behavior:'smooth'});else g.scrollBy({left:w,behavior:'smooth'})},3500)}
+})();
 </script>
 </body>
 </html>
