@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Status SPMB · SMAS Chartar Buana Jakarta</title>
+<meta name="description" content="Cek status pendaftaran SPMB TP 2027/2028 dan cetak kartu peserta tes.">
+<link rel="icon" href="assets/logo.png">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1c6b27">
+<script>(function(d){d.classList.add("js");try{var l=window.localStorage,t=l.getItem("cb-theme");if(t)d.dataset.theme=t;var m=l.getItem("cb-mode");d.dataset.mode=(m==="admin"||m==="pendaftar")?m:"tamu";if(l.getItem("cb-lang")==="en")d.lang="en";var s=JSON.parse(l.getItem("cb-proto-v1")||"null");d.dataset.spmb=s&&s.settings&&s.settings.spmbOpen===false?"off":"on"}catch(e){}setTimeout(function(){d.classList.add("ready")},3000)})(document.documentElement)</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Cek Status SPMB · SMAS Chartar Buana Jakarta">
+<meta property="og:description" content="Cek status pendaftaran SPMB TP 2027/2028 dan cetak kartu peserta tes.">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/proto.css">
+<script src="assets/i18n-en.js" defer></script>
+<script src="assets/i18n.js" defer></script>
+<script src="assets/proto.js" defer></script>
+<script src="assets/fx.js" defer></script>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><img src="assets/logo.png" alt=""><div class="bar"><i></i></div><span>Memuat halaman</span></div>
+<div class="admbar">Mode admin aktif: perubahan hanya tersimpan di browser ini</div>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="index.html" data-home><img src="assets/logo.png" alt="Logo SMAS Chartar Buana"><span>SMAS Chartar Buana<small>Jakarta · Bilingual School</small></span></a>
+  <button class="menu" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+  <div class="links" id="links">
+    <a href="index.html" data-home>Beranda</a><a href="profil.html">Profil</a><a href="program.html">Program &amp; Eskul</a><a href="portal.html" data-spmb>Portal SPMB</a><a href="status.html" data-spmb>Cek Status</a><a href="admin.html" data-show="admin">Dashboard</a>
+    <div class="tools"><button class="tbtn" id="langBtn" type="button" data-noi18n>EN</button><button class="tbtn" id="themeBtn" type="button" aria-label="Ganti ke mode gelap"></button></div>
+  </div>
+  <a class="btn btn-o" href="portal.html" data-show="tamu" data-spmb>Daftar SPMB</a>
+  <a class="btn btn-o" href="status.html" data-me-link data-show="pendaftar">Status saya</a>
+  <a class="btn btn-o" href="admin.html" data-show="admin">Dashboard</a>
+  <a class="btn btn-o" href="#kontak" data-show="tamu" data-nospmb>Hubungi kami</a>
+</div></nav>
+<main id="main">
+<header class="hero sub lookup-band">
+  <img src="assets/gedung.jpg" alt="Gedung SMAS Chartar Buana">
+  <div class="wrap">
+    <div>
+      <p class="crumb"><a href="index.html" data-home>Beranda</a> / Cek Status</p>
+      <h1>Cek Status Pendaftaran</h1>
+      <p class="sub">Masukkan nomor pendaftaran atau NISN untuk melihat tahapan SPMB dan kartu peserta tes.</p>
+      <form class="lookup" id="lk" role="search">
+        <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Nomor pendaftaran atau NISN</label>
+        <input id="q" name="q" placeholder="Nomor pendaftaran atau NISN" autocomplete="off" required>
+        <button class="btn btn-o" type="submit">Cek status</button>
+      </form>
+      <p class="hint">Coba data contoh: <button type="button" data-try="SPMB-27-0001" data-noi18n>SPMB-27-0001</button>, <button type="button" data-try="SPMB-27-0004" data-noi18n>SPMB-27-0004</button>, atau <button type="button" data-try="SPMB-27-0005" data-noi18n>SPMB-27-0005</button></p>
+    </div>
+    <div class="badges">
+      <img class="ba-peek" src="assets/ba-4.webp" alt="" width="985" height="900">
+      <div><img src="assets/logo.png" alt=""><span><b>Tes akademik</b><br>Kamis, 8 Juli 2027</span></div>
+      <div><img src="assets/kurmer.png" alt=""><span><b>Layanan panitia</b><br>Senin sampai Sabtu, 08.00 sampai 17.00 WIB</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="hasil"><div class="wrap">
+  <div id="res"><div class="res empty"><p>Hasil pencarian akan tampil di sini.</p></div></div>
+</div></section>
+</main>
+<footer class="band" id="kontak"><div class="wrap">
+  <div class="ct">
+    <div><h2>Hubungi kami</h2><p style="margin-top:10px;max-width:46ch">Silakan hubungi kami atau datang langsung ke sekolah. Kami siap membantu informasi sekolah dan pendaftaran.</p>
+      <ul>
+        <li><a href="https://wa.me/6281389216299" target="_blank" rel="noopener"><span class="ico">WA</span>0813 8921 6299 (WhatsApp)</a></li>
+        <li><a href="tel:0218711098"><span class="ico">☎</span>(021) 8711098</a></li>
+        <li><a href="tel:0218719694"><span class="ico">☎</span>(021) 8719694</a></li>
+        <li><a href="https://www.instagram.com/smaschartarbuana/" target="_blank" rel="noopener"><span class="ico">IG</span>@smaschartarbuana</a></li>
+        <li data-spmb><a href="assets/brosur-spmb-2027.pdf" download><span class="ico">PDF</span>Unduh brosur SPMB 2027/2028</a></li>
+      </ul></div>
+    <div><h3 style="color:#fff">Jam layanan</h3><p style="margin-top:8px">Senin sampai Sabtu<br>08.00 sampai 17.00 WIB</p>
+      <h3 style="color:#fff;margin-top:20px">Lokasi</h3><p style="margin-top:8px">Jl. Perum Cibubur Indah II, Kelapa Dua Wetan, Kec. Ciracas, Kota Jakarta Timur, DKI Jakarta.<br><a href="https://bit.ly/46cTAFL" target="_blank" rel="noopener">Buka di peta</a></p></div>
+    <a class="qr" href="https://bit.ly/46cTAFL" target="_blank" rel="noopener"><img src="assets/qr-lokasi.jpg" alt="QR lokasi sekolah">Pindai lokasi</a>
+  </div>
+  <div class="copy"><span>© <span id="yr">2026</span> SMAS Chartar Buana Jakarta. Success For Your Life!</span><span>Terakreditasi A · Kurikulum Merdeka</span></div>
+</div></footer>
+<div class="fabs">
+  <button class="fab-top" id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
+  <a class="fab-ig" href="https://www.instagram.com/smaschartarbuana/" target="_blank" rel="noopener" aria-label="Instagram sekolah">IG</a>
+  <a class="fab" href="https://wa.me/6281389216299" target="_blank" rel="noopener" aria-label="Chat WhatsApp sekolah">WA Chat</a>
+</div>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id),CB=window.CB,esc=CB.esc,rp=CB.rp,T=s=>window.CBI18n?CBI18n.t(s):s;
+const SVG=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 23c0-4.9 3.8-8.4 8.5-8.4s8.5 3.5 8.5 8.4z"/></svg>`;
+const show=q=>{const a=CB.find(q);const box=$('res');
+  if(!a){box.innerHTML=`<div class="res empty"><h3 style="color:var(--g);font-style:italic">Data tidak ditemukan</h3><p style="margin-top:6px">Periksa lagi nomor pendaftaran atau NISN. Data prototipe hanya tersimpan di browser tempat formulir diisi.</p></div>`;return}
+  const w=CB.WAVES.find(w=>w.no===a.gel),x=CB.fee(a.gel,a.lunas),S=CB.store.settings;
+  const p={baru:1,verif:2,lulus:4,diterima:5}[a.status]??1;
+  const steps=[['Formulir diterima',CB.tgl(a.created)],['Verifikasi berkas',''],['Tes akademik','Kamis, 8 Juli 2027'],['Pengumuman',''],['Daftar ulang','']];
+  const mine=CB.me()&&CB.me().id===a.id;
+  box.innerHTML=`<article class="res reveal in">
+   <div class="res-head"><div><p>Nomor pendaftaran <b data-noi18n>${esc(a.id)}</b>${a.contoh?' <em class="chip-contoh">Data contoh</em>':''}</p><h3 data-noi18n>${esc(a.nama)}</h3><p>${esc(w?w.n:'')} · <span data-noi18n>${esc(a.asal)}</span></p></div>
+     <div style="display:grid;gap:6px;justify-items:end"><span class="st st-${a.status}">${esc(CB.STATUS[a.status])}</span><span class="st ${a.lunas?'st-lulus':'st-baru'}">${a.lunas?'Sudah lunas':'Belum lunas'}</span></div></div>
+   ${a.status==='batal'?`<p class="closed-note">Pendaftaran ini dibatalkan. Hubungi panitia SPMB jika ada pertanyaan.</p>`:
+   `<ol class="tl">${steps.map((s,i)=>`<li class="${i<p?'done':i===p?'now':''}">${s[0]}${s[1]?`<small>${esc(s[1])}</small>`:''}</li>`).join('')}</ol>`}
+   ${['verif','lulus','diterima'].includes(a.status)?`
+   <div class="kartu"><div class="kartu-h"><img src="assets/logo.png" alt=""><div><b>Kartu Peserta Tes SPMB 2027/2028</b><small>SMAS Chartar Buana Jakarta</small></div></div>
+    <div class="kartu-b"><div class="av">${SVG}</div><dl>
+     <dt>Nomor peserta</dt><dd data-noi18n>${esc(a.id)}</dd><dt>Nama</dt><dd data-noi18n>${esc(a.nama)}</dd><dt>NISN</dt><dd data-noi18n>${esc(a.nisn)}</dd><dt>Asal sekolah</dt><dd data-noi18n>${esc(a.asal)}</dd>
+     <dt>Gelombang</dt><dd>${esc(w?w.n:'-')}</dd><dt>Tes akademik</dt><dd>Kamis, 8 Juli 2027</dd><dt>Jam</dt><dd data-noi18n>${esc(S.jamTes)}</dd><dt>Tempat</dt><dd data-noi18n>${esc(S.ruang)}</dd></dl></div>
+    <div class="kartu-f">Tunjukkan kartu ini kepada panitia saat tes akademik.</div></div>`:
+   a.status==='baru'?`<p class="note" style="margin-top:20px">Kartu peserta tes muncul setelah berkas diverifikasi panitia.</p>`:''}
+   <div class="sumcard" style="margin-top:20px"><h3>Rincian biaya</h3>
+    <div class="fee"><span>Uang pendaftaran</span><b>${rp(x.daftar)}</b></div><div class="fee"><span>Pengembangan sarana</span><b>${rp(x.sarana)}</b></div>
+    ${x.disc?`<div class="fee disc"><span>Diskon lunas Gelombang 1 (30%)</span><b>-${rp(x.disc)}</b></div>`:''}<div class="fee tot"><span>Total</span><b>${rp(x.total)}</b></div></div>
+   <div class="res-acts">${['verif','lulus','diterima'].includes(a.status)?'<button class="btn btn-o" type="button" id="prt">Cetak kartu peserta</button>':''}
+    <a class="btn btn-ghost" href="https://wa.me/6281389216299?text=${encodeURIComponent('Halo panitia SPMB, saya ingin bertanya tentang pendaftaran nomor '+a.id)}" target="_blank" rel="noopener">Tanya panitia</a>
+    ${mine?'':'<button class="btn btn-ghost" type="button" id="useMe" data-show="tamu pendaftar">Ini data saya</button>'}</div>
+  </article>`;
+  const pr=$('prt');if(pr)pr.onclick=()=>print();
+  const um=$('useMe');if(um)um.onclick=()=>{CB.store.me=a.id;CB.save();CB.setMode('pendaftar',true);CB.toast('Mode pendaftar aktif');show(a.id)};
+};
+const go=q=>{$('q').value=q;show(q);history.replaceState(null,'','?q='+encodeURIComponent(q))};
+$('lk').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(q)go(q)});
+document.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>go(b.dataset.try));
+const q0=new URLSearchParams(location.search).get('q');
+const auto=()=>{const m=CB.me();if(q0)go(q0);else if(CB.getMode()==='pendaftar'&&m)go(m.id)};
+auto();addEventListener('cb:mode',e=>{if(e.detail==='pendaftar'&&CB.me()&&!$('q').value)go(CB.me().id)});
+addEventListener('cb:data',()=>{if($('q').value)show($('q').value)});
+});
+</script>
+</body>
+</html>

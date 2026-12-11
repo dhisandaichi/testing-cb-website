@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Admin SPMB · SMAS Chartar Buana Jakarta</title>
+<meta name="description" content="Dashboard panitia SPMB SMAS Chartar Buana (prototipe).">
+<link rel="icon" href="assets/logo.png">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1c6b27">
+<script>(function(d){d.classList.add("js");try{var l=window.localStorage,t=l.getItem("cb-theme");if(t)d.dataset.theme=t;var m=l.getItem("cb-mode");d.dataset.mode=(m==="admin"||m==="pendaftar")?m:"tamu";if(l.getItem("cb-lang")==="en")d.lang="en";var s=JSON.parse(l.getItem("cb-proto-v1")||"null");d.dataset.spmb=s&&s.settings&&s.settings.spmbOpen===false?"off":"on"}catch(e){}setTimeout(function(){d.classList.add("ready")},3000)})(document.documentElement)</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Dashboard Admin SPMB · SMAS Chartar Buana Jakarta">
+<meta property="og:description" content="Dashboard panitia SPMB SMAS Chartar Buana (prototipe).">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/proto.css">
+<script src="assets/i18n-en.js" defer></script>
+<script src="assets/i18n.js" defer></script>
+<script src="assets/proto.js" defer></script>
+<script src="assets/fx.js" defer></script>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><img src="assets/logo.png" alt=""><div class="bar"><i></i></div><span>Memuat halaman</span></div>
+<div class="admbar">Mode admin aktif: perubahan hanya tersimpan di browser ini</div>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="index.html" data-home><img src="assets/logo.png" alt="Logo SMAS Chartar Buana"><span>SMAS Chartar Buana<small>Jakarta · Bilingual School</small></span></a>
+  <button class="menu" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+  <div class="links" id="links">
+    <a href="index.html" data-home>Beranda</a><a href="profil.html">Profil</a><a href="program.html">Program &amp; Eskul</a><a href="portal.html" data-spmb>Portal SPMB</a><a href="status.html" data-spmb>Cek Status</a><a href="admin.html" data-show="admin">Dashboard</a>
+    <div class="tools"><button class="tbtn" id="langBtn" type="button" data-noi18n>EN</button><button class="tbtn" id="themeBtn" type="button" aria-label="Ganti ke mode gelap"></button></div>
+  </div>
+  <a class="btn btn-o" href="portal.html" data-show="tamu" data-spmb>Daftar SPMB</a>
+  <a class="btn btn-o" href="status.html" data-me-link data-show="pendaftar">Status saya</a>
+  <a class="btn btn-o" href="admin.html" data-show="admin">Dashboard</a>
+  <a class="btn btn-o" href="#kontak" data-show="tamu" data-nospmb>Hubungi kami</a>
+</div></nav>
+<main id="main">
+<section class="band spmb-hero dash-head"><div class="wrap">
+  <p class="crumb"><a href="index.html" data-home>Beranda</a> / Dashboard</p>
+  <span class="tag"><span>Dashboard admin</span></span>
+  <h2>Panel panitia SPMB 2027/2028</h2>
+  <p class="lead">Pantau pendaftar, ubah status verifikasi, dan atur tampilan website. Prototipe: semua data tersimpan di browser ini saja.</p>
+</div></section>
+
+<section class="band" data-show="tamu pendaftar"><div class="wrap">
+  <div class="lock"><div class="ic">🔒</div><h3 style="font-size:24px;font-style:italic;color:var(--g);margin-top:8px">Halaman ini untuk panitia SPMB</h3>
+    <p style="margin:10px 0 18px;color:var(--mute)">Di versi asli, panitia masuk dengan akun. Di prototipe ini, cukup pindah ke mode Admin.</p>
+    <button class="btn btn-o" type="button" id="toAdmin">Masuk mode admin</button></div>
+</div></section>
+
+<section class="band" data-show="admin" id="dash"><div class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <div class="charts" id="charts"></div>
+  <div class="adm-tools">
+    <input id="cari" type="search" placeholder="Cari nama, nomor, NISN, atau asal sekolah" aria-label="Cari pendaftar">
+    <select id="fst" aria-label="Saring status"><option value="">Semua status</option></select>
+    <button class="btn btn-o" type="button" id="csv">Ekspor CSV</button>
+    <button class="btn btn-ghost" type="button" id="rst">Kembalikan data contoh</button>
+  </div>
+  <div class="tblw"><table class="tbl"><thead><tr><th>Nomor</th><th>Nama</th><th>NISN</th><th>Asal sekolah</th><th>Gel.</th><th>Bantuan</th><th>Biaya</th><th>Status</th><th>Lunas</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p id="cnt" style="margin-top:10px;color:var(--mute);font-size:14px"></p>
+  <div class="adm-grid">
+    <div class="setcard"><h3>Pengaturan website</h3>
+      <div><b>Beranda yang dipakai</b><p style="font-size:14px;color:var(--mute);margin:2px 0 8px">Tanpa SPMB menyembunyikan menu pendaftaran, cocok setelah SPMB selesai.</p>
+        <div class="seg" id="segSpmb"><button type="button" data-v="on">Dengan SPMB</button><button type="button" data-v="off">Tanpa SPMB</button></div></div>
+      <div><b>Pop-up poster di beranda</b><p style="font-size:14px;color:var(--mute);margin:2px 0 8px">Poster SPMB muncul setiap beranda dibuka.</p>
+        <div class="seg" id="segPop"><button type="button" data-v="on">Tampilkan</button><button type="button" data-v="off">Sembunyikan</button></div></div>
+    </div>
+    <form class="setcard" id="tesForm"><h3>Jadwal tes akademik</h3>
+      <div class="fee" style="padding-top:0"><span>Hari, tanggal</span><b>Kamis, 8 Juli 2027</b></div>
+      <label>Jam tes<input name="jamTes" placeholder="Contoh: 08.00 sampai 11.00 WIB"></label>
+      <label>Tempat tes<input name="ruang" placeholder="Contoh: Smart classroom"></label>
+      <button class="btn btn-o" type="submit" style="justify-content:center">Simpan jadwal</button>
+      <p style="font-size:14px;color:var(--mute)">Jam dan tempat tampil di Portal SPMB dan kartu peserta.</p></form>
+  </div>
+</div></section>
+</main>
+<footer class="band" id="kontak"><div class="wrap">
+  <div class="ct">
+    <div><h2>Hubungi kami</h2><p style="margin-top:10px;max-width:46ch">Silakan hubungi kami atau datang langsung ke sekolah. Kami siap membantu informasi sekolah dan pendaftaran.</p>
+      <ul>
+        <li><a href="https://wa.me/6281389216299" target="_blank" rel="noopener"><span class="ico">WA</span>0813 8921 6299 (WhatsApp)</a></li>
+        <li><a href="tel:0218711098"><span class="ico">☎</span>(021) 8711098</a></li>
+        <li><a href="tel:0218719694"><span class="ico">☎</span>(021) 8719694</a></li>
+        <li><a href="https://www.instagram.com/smaschartarbuana/" target="_blank" rel="noopener"><span class="ico">IG</span>@smaschartarbuana</a></li>
+        <li data-spmb><a href="assets/brosur-spmb-2027.pdf" download><span class="ico">PDF</span>Unduh brosur SPMB 2027/2028</a></li>
+      </ul></div>
+    <div><h3 style="color:#fff">Jam layanan</h3><p style="margin-top:8px">Senin sampai Sabtu<br>08.00 sampai 17.00 WIB</p>
+      <h3 style="color:#fff;margin-top:20px">Lokasi</h3><p style="margin-top:8px">Jl. Perum Cibubur Indah II, Kelapa Dua Wetan, Kec. Ciracas, Kota Jakarta Timur, DKI Jakarta.<br><a href="https://bit.ly/46cTAFL" target="_blank" rel="noopener">Buka di peta</a></p></div>
+    <a class="qr" href="https://bit.ly/46cTAFL" target="_blank" rel="noopener"><img src="assets/qr-lokasi.jpg" alt="QR lokasi sekolah">Pindai lokasi</a>
+  </div>
+  <div class="copy"><span>© <span id="yr">2026</span> SMAS Chartar Buana Jakarta. Success For Your Life!</span><span>Terakreditasi A · Kurikulum Merdeka</span></div>
+</div></footer>
+<div class="fabs">
+  <button class="fab-top" id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
+  <a class="fab-ig" href="https://www.instagram.com/smaschartarbuana/" target="_blank" rel="noopener" aria-label="Instagram sekolah">IG</a>
+  <a class="fab" href="https://wa.me/6281389216299" target="_blank" rel="noopener" aria-label="Chat WhatsApp sekolah">WA Chat</a>
+</div>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id),CB=window.CB,esc=CB.esc,rp=CB.rp,T=s=>window.CBI18n?CBI18n.t(s):s;
+$('toAdmin').onclick=()=>{CB.setMode('admin');scrollTo({top:0})};
+$('fst').insertAdjacentHTML('beforeend',Object.entries(CB.STATUS).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''));
+const A=()=>CB.store.applicants;
+const bars=(title,obj)=>{const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=Math.max(1,...e.map(x=>x[1]));
+  return `<div class="chart"><h3>${title}</h3>${e.length?e.map(([k,v])=>`<div class="bar"><span title="${esc(k)}">${esc(k)}</span><div><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join(''):'<p style="color:var(--mute)">Belum ada data</p>'}</div>`};
+const count=(f)=>A().reduce((o,a)=>{[].concat(f(a)).forEach(k=>o[k]=(o[k]||0)+1);return o},{});
+const stats=()=>{const a=A().filter(x=>x.status!=='batal');
+  const k=[['Total pendaftar',a.length,''],['Menunggu verifikasi',a.filter(x=>x.status==='baru').length,'o'],['Diterima',a.filter(x=>x.status==='diterima').length,''],['Sudah lunas',a.filter(x=>x.lunas).length,'o']];
+  $('kpis').innerHTML=k.map(([t,v,c])=>`<div class="kpi ${c}"><b>${v}</b><span>${t}</span></div>`).join('');
+  $('charts').innerHTML=bars('Pendaftar per status',count(x=>CB.STATUS[x.status]))+bars('Program bantuan',count(x=>x.bantuan.length?x.bantuan:'Tanpa bantuan'))+bars('Asal sekolah teratas',count(x=>x.asal));
+  $('charts').querySelectorAll('.bar span').forEach(s=>{if(!['Tanpa bantuan',...Object.values(CB.STATUS)].includes(s.textContent))s.setAttribute('data-noi18n','')})};
+const rows=()=>{const q=$('cari').value.trim().toLowerCase(),st=$('fst').value;
+  const L=A().filter(a=>(!st||a.status===st)&&(!q||[a.id,a.nama,a.nisn,a.asal].join(' ').toLowerCase().includes(q)));
+  $('rows').innerHTML=L.map(a=>{const w=CB.fee(a.gel,a.lunas);return `<tr data-id="${esc(a.id)}">
+   <td><b data-noi18n>${esc(a.id)}</b><small>${esc(CB.tgl(a.created))}</small></td>
+   <td><b data-noi18n>${esc(a.nama)}</b><small>${esc(a.jk)}</small>${a.contoh?' <em class="chip-contoh">Contoh</em>':''}</td>
+   <td data-noi18n>${esc(a.nisn)}</td><td data-noi18n>${esc(a.asal)}</td><td>${a.gel}</td>
+   <td>${a.bantuan.length?esc(a.bantuan.join(', ')):'<small>Tidak ada</small>'}</td>
+   <td><b>${rp(w.total)}</b><small>${a.lunas?'Lunas':'Bertahap'}</small></td>
+   <td><select data-act="st" aria-label="Ubah status">${Object.entries(CB.STATUS).map(([k,v])=>`<option value="${k}"${k===a.status?' selected':''}>${v}</option>`).join('')}</select></td>
+   <td><input type="checkbox" data-act="lunas" aria-label="Tandai lunas"${a.lunas?' checked':''}></td>
+   <td style="white-space:nowrap"><a class="ib" href="status.html?q=${encodeURIComponent(a.id)}">Lihat</a> <button class="ib del" type="button" data-act="del">Hapus</button></td></tr>`}).join('')||`<tr><td colspan="10" class="empty">Tidak ada pendaftar yang cocok.</td></tr>`;
+  $('cnt').textContent=L.length+' dari '+A().length+' pendaftar ditampilkan'};
+const all=()=>{stats();rows();segs();const S=CB.store.settings;$('tesForm').elements.jamTes.value=S.jamTes;$('tesForm').elements.ruang.value=S.ruang};
+$('cari').addEventListener('input',rows);$('fst').addEventListener('change',rows);
+$('rows').addEventListener('change',e=>{const tr=e.target.closest('tr'),a=A().find(x=>x.id===tr.dataset.id);if(!a)return;
+  if(e.target.dataset.act==='st'){a.status=e.target.value;CB.toast(T('Status diperbarui'))}
+  if(e.target.dataset.act==='lunas'){a.lunas=e.target.checked;CB.toast(T('Status pembayaran diperbarui'))}
+  CB.save();stats();rows()});
+$('rows').addEventListener('click',e=>{if(e.target.dataset.act!=='del')return;const tr=e.target.closest('tr'),a=A().find(x=>x.id===tr.dataset.id);
+  if(a&&confirm(T('Hapus data pendaftar ini dari browser?')+'\n'+a.nama+' ('+a.id+')')){CB.store.applicants=A().filter(x=>x!==a);if(CB.store.me===a.id)CB.store.me=null;CB.save();all()}});
+$('rst').onclick=()=>{if(confirm(T('Kembalikan semua data ke data contoh? Pendaftar dan isian staf yang kamu tambahkan di browser ini akan terhapus.'))){CB.reset();all();CB.toast(T('Data contoh dikembalikan'))}};
+$('csv').onclick=()=>{const H=['Nomor','Tanggal','Nama','NISN','Jenis kelamin','Asal sekolah','Orang tua/wali','No. WA','Gelombang','Bantuan','Pembayaran','Total biaya','Status','Data contoh'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const L=A().map(a=>[a.id,a.created,a.nama,"'"+a.nisn,a.jk,a.asal,a.ortu,"'"+a.hp,a.gel,a.bantuan.join('; '),a.lunas?'Lunas':'Bertahap',CB.fee(a.gel,a.lunas).total,CB.STATUS[a.status],a.contoh?'ya':'tidak']);
+  const b=new Blob(['﻿'+[H,...L].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='pendaftar-spmb-2027.csv';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+const segs=()=>{const S=CB.store.settings;
+  $('segSpmb').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='on')===!!S.spmbOpen));
+  $('segPop').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='on')===(S.popup!==false)))};
+$('segSpmb').onclick=e=>{const b=e.target.closest('button');if(!b)return;CB.store.settings.spmbOpen=b.dataset.v==='on';CB.save();CB.applySettings();segs();
+  CB.toast(T(CB.store.settings.spmbOpen?'Beranda memakai versi dengan SPMB':'Beranda memakai versi tanpa SPMB'))};
+$('segPop').onclick=e=>{const b=e.target.closest('button');if(!b)return;CB.store.settings.popup=b.dataset.v==='on';CB.save();segs();CB.toast(T('Pengaturan pop-up disimpan'))};
+$('tesForm').addEventListener('submit',e=>{e.preventDefault();const S=CB.store.settings,f=e.target;S.jamTes=f.elements.jamTes.value.trim()||'Diumumkan panitia';S.ruang=f.elements.ruang.value.trim()||'Diumumkan panitia';CB.save();CB.toast(T('Jadwal tes disimpan'))});
+addEventListener('cb:data',all);all();
+});
+</script>
+</body>
+</html>

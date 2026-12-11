@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal SPMB 2027/2028 · SMAS Chartar Buana Jakarta</title>
+<meta name="description" content="Daftar online SPMB TP 2027/2028 SMAS Chartar Buana Jakarta dalam tiga langkah.">
+<link rel="icon" href="assets/logo.png">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1c6b27">
+<script>(function(d){d.classList.add("js");try{var l=window.localStorage,t=l.getItem("cb-theme");if(t)d.dataset.theme=t;var m=l.getItem("cb-mode");d.dataset.mode=(m==="admin"||m==="pendaftar")?m:"tamu";if(l.getItem("cb-lang")==="en")d.lang="en";var s=JSON.parse(l.getItem("cb-proto-v1")||"null");d.dataset.spmb=s&&s.settings&&s.settings.spmbOpen===false?"off":"on"}catch(e){}setTimeout(function(){d.classList.add("ready")},3000)})(document.documentElement)</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Portal SPMB 2027/2028 · SMAS Chartar Buana Jakarta">
+<meta property="og:description" content="Daftar online SPMB TP 2027/2028 SMAS Chartar Buana Jakarta dalam tiga langkah.">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/proto.css">
+<script src="assets/i18n-en.js" defer></script>
+<script src="assets/i18n.js" defer></script>
+<script src="assets/proto.js" defer></script>
+<script src="assets/fx.js" defer></script>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><img src="assets/logo.png" alt=""><div class="bar"><i></i></div><span>Memuat halaman</span></div>
+<div class="admbar">Mode admin aktif: perubahan hanya tersimpan di browser ini</div>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="index.html" data-home><img src="assets/logo.png" alt="Logo SMAS Chartar Buana"><span>SMAS Chartar Buana<small>Jakarta · Bilingual School</small></span></a>
+  <button class="menu" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+  <div class="links" id="links">
+    <a href="index.html" data-home>Beranda</a><a href="profil.html">Profil</a><a href="program.html">Program &amp; Eskul</a><a href="portal.html" data-spmb>Portal SPMB</a><a href="status.html" data-spmb>Cek Status</a><a href="admin.html" data-show="admin">Dashboard</a>
+    <div class="tools"><button class="tbtn" id="langBtn" type="button" data-noi18n>EN</button><button class="tbtn" id="themeBtn" type="button" aria-label="Ganti ke mode gelap"></button></div>
+  </div>
+  <a class="btn btn-o" href="portal.html" data-show="tamu" data-spmb>Daftar SPMB</a>
+  <a class="btn btn-o" href="status.html" data-me-link data-show="pendaftar">Status saya</a>
+  <a class="btn btn-o" href="admin.html" data-show="admin">Dashboard</a>
+  <a class="btn btn-o" href="#kontak" data-show="tamu" data-nospmb>Hubungi kami</a>
+</div></nav>
+<main id="main">
+<header class="hero sub">
+  <img src="assets/gedung-wide.jpg" alt="Gedung SMAS Chartar Buana">
+  <div class="wrap">
+    <div>
+      <p class="crumb"><a href="index.html" data-home>Beranda</a> / Portal SPMB</p>
+      <h1>Portal SPMB 2027/2028</h1>
+      <p class="sub">Daftar online dalam tiga langkah. Berkas asli diserahkan langsung ke sekolah.</p>
+      <ol class="stepper" id="stepper"><li class="on">Data &amp; jalur</li><li>Berkas</li><li>Konfirmasi</li></ol>
+    </div>
+    <aside class="offer" aria-label="Gelombang yang sedang dibuka">
+      <img class="ba-peek" src="assets/ba-1.webp" alt="" width="551" height="900">
+      <div class="disc" id="pDisc"><small>Diskon</small><b>30%</b><small>lunas</small></div>
+      <h3>SPMB TP 2027/2028</h3>
+      <p class="when" id="pWhen">Gelombang 1: 9 Nov 2026 sampai 24 Apr 2027</p>
+      <ul><li>Uang pendaftaran <b>Rp100.000</b></li><li>Pengembangan sarana <b>Rp3.500.000</b></li><li>Tes akademik <b>Kamis, 8 Juli 2027</b></li></ul>
+    </aside>
+  </div>
+</header>
+
+<section class="band alt" id="daftar"><div class="wrap">
+  <div class="closed-note" data-nospmb><h3>Pendaftaran online sedang ditutup</h3><p style="margin-top:6px">Silakan hubungi panitia SPMB lewat WhatsApp 0813 8921 6299 untuk informasi pendaftaran.</p></div>
+  <div class="me-note" id="meNote" data-show="pendaftar" data-spmb><div><b>Kamu sudah terdaftar.</b> <span id="meTxt" data-noi18n></span></div><a class="btn btn-o" href="status.html" data-me-link>Lihat status</a></div>
+  <div class="portal" data-spmb>
+    <div>
+      <form class="pform" id="pf" novalidate>
+        <div class="pane-step on" data-step="1">
+          <h3>Langkah 1: Data &amp; jalur</h3>
+          <fieldset><legend>Pilih gelombang</legend><div class="opts" id="gelOpts"></div></fieldset>
+          <fieldset><legend>Rencana pembayaran</legend><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <label class="opt"><input type="radio" name="rencana" value="lunas" checked><b>Lunas</b><small>Diskon 30% uang pengembangan sarana jika di Gelombang 1</small></label>
+            <label class="opt"><input type="radio" name="rencana" value="bertahap"><b>Bertahap</b><small>Dibicarakan dengan panitia saat penyerahan berkas</small></label>
+          </div></fieldset>
+          <fieldset><legend>Identitas calon murid</legend>
+            <label>Nama lengkap calon murid<input name="nama" required autocomplete="name"></label>
+            <div class="row2"><label>NISN<input name="nisn" inputmode="numeric" maxlength="10" required></label>
+              <label>Jenis kelamin<select name="jk"><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></label></div>
+            <div class="row2"><label>Tanggal lahir<input name="lahir" type="date"></label><label>Asal sekolah (SMP/MTs)<input name="asal" required></label></div>
+            <div class="row2"><label>Nama orang tua/wali<input name="ortu" required></label><label>No. WhatsApp aktif<input name="hp" type="tel" inputmode="tel" required placeholder="08xxxxxxxxxx"></label></div>
+            <label>Alamat rumah<input name="alamat" autocomplete="street-address"></label>
+          </fieldset>
+          <fieldset><legend>Program bantuan yang diikuti (boleh lebih dari satu)</legend><div class="checks">
+            <label class="ck"><input type="checkbox" name="bantuan" value="KJP">KJP (Kartu Jakarta Pintar)</label>
+            <label class="ck"><input type="checkbox" name="bantuan" value="PIP">PIP (Program Indonesia Pintar)</label>
+            <label class="ck"><input type="checkbox" name="bantuan" value="BPMS">BPMS (Bantuan Pendidikan Masuk Sekolah)</label>
+            <label class="ck"><input type="checkbox" name="bantuan" value="PPDB Bersama">PPDB Bersama</label></div></fieldset>
+          <p class="err" data-err role="alert"></p>
+          <div class="nav-step"><span></span><button class="btn btn-o" type="button" data-next>Lanjut ke berkas</button></div>
+        </div>
+        <div class="pane-step" data-step="2">
+          <h3>Langkah 2: Berkas persyaratan</h3>
+          <p class="lead" style="margin-top:0">Centang berkas yang sudah siap. Berkas asli diserahkan ke sekolah Senin sampai Sabtu, pukul 08.00 sampai 17.00 WIB.</p>
+          <div class="checks" style="grid-template-columns:1fr" id="berkas"></div>
+          <p class="note">Berkas yang belum siap tetap bisa menyusul. Panitia akan mengingatkan lewat WhatsApp.</p>
+          <div class="nav-step"><button class="btn btn-ghost" type="button" data-prev>Kembali</button><button class="btn btn-o" type="button" data-next>Lanjut ke konfirmasi</button></div>
+        </div>
+        <div class="pane-step" data-step="3">
+          <h3>Langkah 3: Konfirmasi</h3>
+          <dl class="review" id="review" data-noi18n></dl>
+          <label class="ck"><input type="checkbox" name="setuju" value="1">Saya menyatakan data yang saya isi sudah benar.</label>
+          <p class="err" data-err role="alert"></p>
+          <div class="nav-step"><button class="btn btn-ghost" type="button" data-prev>Kembali</button><button class="btn btn-o" type="submit">Kirim pendaftaran</button></div>
+        </div>
+      </form>
+      <div class="okbox" id="ok" hidden>
+        <h3 style="font-size:26px;font-style:italic;color:var(--g)">Pendaftaran tersimpan</h3>
+        <p style="margin-top:6px">Nomor pendaftaran kamu</p>
+        <div class="big" id="okNo" data-noi18n></div>
+        <p>Simpan nomor ini untuk cek status. Panitia akan menghubungi lewat WhatsApp untuk jadwal penyerahan berkas dan pembayaran.</p>
+        <div class="acts"><a class="btn btn-o" id="okStatus" href="status.html">Lihat status</a><a class="btn btn-ghost" id="okWa" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp panitia</a><button class="btn btn-ghost" type="button" id="okNew">Daftarkan murid lain</button></div>
+        <p class="mock-note" style="text-align:left">Prototipe: data ini hanya tersimpan di browser ini dan belum terkirim ke sekolah. Tombol WhatsApp membuka pesan berisi data pendaftaran untuk dikirim ke panitia.</p>
+      </div>
+    </div>
+    <div class="aside">
+      <div class="sumcard"><h3>Estimasi biaya</h3>
+        <div class="fee"><span>Uang pendaftaran</span><b id="fDaftar">Rp100.000</b></div>
+        <div class="fee"><span>Pengembangan sarana</span><b id="fSarana">Rp3.500.000</b></div>
+        <div class="fee disc" id="fDiscRow"><span>Diskon lunas Gelombang 1 (30%)</span><b id="fDisc">-Rp1.050.000</b></div>
+        <div class="fee tot"><span>Total</span><b id="fTot">Rp2.550.000</b></div>
+        <p class="note">Diskon 30% berlaku untuk pembayaran lunas di Gelombang 1.</p></div>
+      <div class="sumcard"><h3>Jadwal tes akademik</h3>
+        <div class="fee"><span>Hari, tanggal</span><b>Kamis, 8 Juli 2027</b></div>
+        <div class="fee"><span>Jam</span><b id="tJam" data-noi18n></b></div>
+        <div class="fee" style="border-bottom:0"><span>Tempat</span><b id="tRuang" data-noi18n></b></div></div>
+      <div class="help"><h3>Butuh bantuan?</h3><p>Panitia SPMB siap membantu Senin sampai Sabtu, pukul 08.00 sampai 17.00 WIB.</p>
+        <a class="btn btn-w" href="https://wa.me/6281389216299" target="_blank" rel="noopener">Chat panitia</a>
+        <a class="btn btn-ghost" style="margin-top:10px" href="assets/brosur-spmb-2027.pdf" download>Unduh brosur</a></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="band" id="kontak"><div class="wrap">
+  <div class="ct">
+    <div><h2>Hubungi kami</h2><p style="margin-top:10px;max-width:46ch">Silakan hubungi kami atau datang langsung ke sekolah. Kami siap membantu informasi sekolah dan pendaftaran.</p>
+      <ul>
+        <li><a href="https://wa.me/6281389216299" target="_blank" rel="noopener"><span class="ico">WA</span>0813 8921 6299 (WhatsApp)</a></li>
+        <li><a href="tel:0218711098"><span class="ico">☎</span>(021) 8711098</a></li>
+        <li><a href="tel:0218719694"><span class="ico">☎</span>(021) 8719694</a></li>
+        <li><a href="https://www.instagram.com/smaschartarbuana/" target="_blank" rel="noopener"><span class="ico">IG</span>@smaschartarbuana</a></li>
+        <li data-spmb><a href="assets/brosur-spmb-2027.pdf" download><span class="ico">PDF</span>Unduh brosur SPMB 2027/2028</a></li>
+      </ul></div>
+    <div><h3 style="color:#fff">Jam layanan</h3><p style="margin-top:8px">Senin sampai Sabtu<br>08.00 sampai 17.00 WIB</p>
+      <h3 style="color:#fff;margin-top:20px">Lokasi</h3><p style="margin-top:8px">Jl. Perum Cibubur Indah II, Kelapa Dua Wetan, Kec. Ciracas, Kota Jakarta Timur, DKI Jakarta.<br><a href="https://bit.ly/46cTAFL" target="_blank" rel="noopener">Buka di peta</a></p></div>
+    <a class="qr" href="https://bit.ly/46cTAFL" target="_blank" rel="noopener"><img src="assets/qr-lokasi.jpg" alt="QR lokasi sekolah">Pindai lokasi</a>
+  </div>
+  <div class="copy"><span>© <span id="yr">2026</span> SMAS Chartar Buana Jakarta. Success For Your Life!</span><span>Terakreditasi A · Kurikulum Merdeka</span></div>
+</div></footer>
+<div class="fabs">
+  <button class="fab-top" id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
+  <a class="fab-ig" href="https://www.instagram.com/smaschartarbuana/" target="_blank" rel="noopener" aria-label="Instagram sekolah">IG</a>
+  <a class="fab" href="https://wa.me/6281389216299" target="_blank" rel="noopener" aria-label="Chat WhatsApp sekolah">WA Chat</a>
+</div>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id),CB=window.CB,esc=CB.esc,rp=CB.rp;
+const f=$('pf'),DK='cb-portal-draft',T=s=>window.CBI18n?CBI18n.t(s):s;
+const cur=CB.curWave();
+/* gelombang: hanya yang sedang dibuka yang bisa dipilih */
+const lab={open:'Sedang dibuka',soon:'Belum dibuka',past:'Sudah ditutup'};
+$('gelOpts').innerHTML=CB.WAVES.map(w=>{const s=CB.waveState(w);return `<label class="opt"><input type="radio" name="gel" value="${w.no}"${s!=='open'?' disabled':''}${cur&&cur.no===w.no?' checked':''}><b>${w.n}</b><small>${w.t}</small><em>${lab[s]}</em></label>`}).join('');
+if(cur){$('pWhen').textContent=cur.n+': '+cur.t;if(cur.no!==1)$('pDisc').style.display='none'}else{$('pWhen').textContent='Pendaftaran SPMB 2027/2028 telah ditutup'}
+const SY=["Mengisi formulir pendaftaran","Fotokopi kartu NISN (1 lembar)","Fotokopi Surat Keterangan Lulus dari sekolah asal (jika belum ada ijazah)","Legalisir fotokopi ijazah SMP/MTs (4 lembar)","Fotokopi Kartu Keluarga dan Akta Kelahiran","Pas foto berwarna 3x4 (4 lembar) dan 2x3 (4 lembar)"];
+$('berkas').innerHTML=SY.map((t,i)=>`<label class="ck"><input type="checkbox" name="berkas" value="${i}"${i===0?' checked disabled':''}>${t}</label>`).join('');
+const S=CB.store.settings;$('tJam').textContent=S.jamTes;$('tRuang').textContent=S.ruang;
+const val=()=>{const fd=new FormData(f),v={};for(const [k,x] of fd){if(k==='bantuan'||k==='berkas')(v[k]=v[k]||[]).push(x);else v[k]=String(x).trim()}
+  v.bantuan=v.bantuan||[];v.berkas=[0,...(v.berkas||[]).map(Number)];v.gel=+v.gel||0;v.lunas=v.rencana==='lunas';return v};
+const fee=()=>{const v=val(),x=CB.fee(v.gel,v.lunas);$('fDisc').textContent='-'+rp(x.disc);$('fDiscRow').style.display=x.disc?'':'none';$('fTot').textContent=rp(x.total)};
+/* draf */
+try{const d=JSON.parse(localStorage.getItem(DK)||'{}');for(const k in d)f.querySelectorAll(`[name="${k}"]`).forEach(i=>{
+  if(i.type==='checkbox'){if(!i.disabled)i.checked=[].concat(d[k]).includes(i.value)}else if(i.type==='radio'){if(!i.disabled)i.checked=i.value===d[k]}else i.value=d[k]})}catch(e){}
+f.addEventListener('input',()=>{fee();try{const fd=new FormData(f),o={};for(const [k,x] of fd){if(k==='bantuan'||k==='berkas')(o[k]=o[k]||[]).push(x);else if(k!=='setuju')o[k]=x}localStorage.setItem(DK,JSON.stringify(o))}catch(e){}});
+fee();
+/* langkah */
+let step=1;
+const go=n=>{step=n;f.querySelectorAll('.pane-step').forEach(p=>p.classList.toggle('on',+p.dataset.step===n));
+  $('stepper').querySelectorAll('li').forEach((l,i)=>{l.classList.toggle('on',i===n-1);l.classList.toggle('ok',i<n-1)});
+  if(n===3)review();f.scrollIntoView({behavior:'smooth',block:'start'})};
+const err=(m,el)=>{const p=f.querySelector(`.pane-step[data-step="${step}"] [data-err]`);p.textContent=m?T(m):'';if(el)el.focus();return !m};
+const check1=()=>{const v=val();
+  if(!v.gel)return err('Pilih gelombang yang sedang dibuka.');
+  for(const k of ['nama','nisn','asal','ortu','hp'])if(!v[k])return err('Lengkapi semua kolom wajib terlebih dahulu.',f.elements[k]);
+  if(!/^\d{10}$/.test(v.nisn))return err('NISN harus 10 digit angka.',f.elements.nisn);
+  if(!/^(\+?62|0)8\d{7,12}$/.test(v.hp.replace(/[\s-]/g,'')))return err('Nomor WhatsApp belum benar, contoh 081234567890.',f.elements.hp);
+  return err('')};
+const review=()=>{const v=val(),x=CB.fee(v.gel,v.lunas),w=CB.WAVES.find(w=>w.no===v.gel);
+  const rows=[['Gelombang',w?w.n:'-'],['Nama',v.nama],['NISN',v.nisn],['Jenis kelamin',v.jk],['Tanggal lahir',v.lahir||'-'],['Asal sekolah',v.asal],['Orang tua/wali',v.ortu],['No. WhatsApp',v.hp],['Alamat',v.alamat||'-'],['Program bantuan',v.bantuan.join(', ')||'Tidak ada'],['Berkas siap',v.berkas.length+' dari 6'],['Pembayaran',v.lunas?'Lunas':'Bertahap'],['Estimasi biaya',rp(x.total)]];
+  $('review').innerHTML=rows.map(([a,b])=>`<dt>${esc(T(a))}</dt><dd>${esc(T(b))}</dd>`).join('')};
+f.addEventListener('click',e=>{if(e.target.closest('[data-next]')){if(step===1&&!check1())return;go(step+1)}if(e.target.closest('[data-prev]'))go(step-1)});
+f.addEventListener('submit',e=>{e.preventDefault();if(step!==3)return;
+  if(!check1()){go(1);check1();return}
+  if(!f.elements.setuju.checked)return err('Centang pernyataan bahwa data sudah benar.');
+  const v=val(),rec=CB.addApplicant(v);
+  try{localStorage.removeItem(DK)}catch(e){}
+  $('okNo').textContent=rec.id;$('okStatus').href='status.html?q='+encodeURIComponent(rec.id);
+  const w=CB.WAVES.find(w=>w.no===rec.gel),x=CB.fee(rec.gel,rec.lunas);
+  const txt=`Pendaftaran SPMB TP 2027/2028 SMAS Chartar Buana\nNomor: ${rec.id}\n${w?w.n:''}\n\nNama: ${rec.nama}\nNISN: ${rec.nisn}\nJenis kelamin: ${rec.jk}\nAsal sekolah: ${rec.asal}\nOrang tua/wali: ${rec.ortu}\nNo. WA: ${rec.hp}\nProgram bantuan: ${rec.bantuan.join(', ')||'Tidak ada'}\nPembayaran: ${rec.lunas?'Lunas':'Bertahap'} (estimasi ${rp(x.total)})`;
+  $('okWa').href='https://wa.me/6281389216299?text='+encodeURIComponent(txt);
+  f.hidden=true;$('ok').hidden=false;$('stepper').querySelectorAll('li').forEach(l=>{l.classList.remove('on');l.classList.add('ok')});
+  $('ok').scrollIntoView({behavior:'smooth',block:'center'});meNote()});
+$('okNew').onclick=()=>{f.reset();f.hidden=false;$('ok').hidden=true;
+  const c=f.querySelector('input[name=gel]:not(:disabled)');if(c)c.checked=true;fee();go(1)};
+const meNote=()=>{const m=CB.me();$('meTxt').textContent=m?m.nama+' · '+m.id:''};
+meNote();addEventListener('cb:mode',meNote);
+if(!cur){f.querySelectorAll('button[data-next]').forEach(b=>b.disabled=true);err('Pendaftaran SPMB 2027/2028 telah ditutup.')}
+});
+</script>
+</body>
+</html>
